@@ -1,0 +1,26 @@
+# Definición del grafo
+grafo = {
+    "Quito": ["Tena", "Puyo"],
+    "Tena": ["Quito", "Puyo", "Macas"],
+    "Puyo": ["Quito", "Tena"],
+    "Macas": ["Tena"]
+}
+
+# Función para calcular centralidad
+def centralidad_grado(grafo):
+    centralidad = {}
+    for nodo in grafo:
+        centralidad[nodo] = len(grafo[nodo])
+    return centralidad
+
+# Mostrar grafo
+print("Estructura del grafo:")
+for nodo in grafo:
+    print(nodo, "->", grafo[nodo])
+
+# Calcular centralidad
+resultado = centralidad_grado(grafo)
+
+print("\nCentralidad de los nodos:")
+for nodo, valor in resultado.items():
+    print(nodo, ":", valor)
